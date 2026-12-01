@@ -1,0 +1,13 @@
+{
+  "firstPalette": {
+    "mode": "analogous",
+    "colors": ["#EEE8DF", "#D8A38C", "#B6363F", "#87294D", "#551B45"]
+  },
+  "modes": [
+    { "id": "random", "name": "Random", "description": "Anything goes, a surprise every time" },
+    { "id": "monochrome", "name": "Monochrome", "description": "One colour, from light to dark" },
+    { "id": "analogous", "name": "Analogous", "description": "Calm colours that sit side by side" },
+    { "id": "complementary", "name": "Complementary", "description": "A colour and its opposite, for strong contrast" },
+    { "id": "triadic", "name": "Triadic", "description": "A bold mix built from three far‑apart colours" }
+  ]
+}

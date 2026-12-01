@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png" />
+  <title>Frontend Mentor | Color palette generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="header">
+    <a href="./" class="brand" aria-label="paintbox">
+      <span class="brand-dots" aria-hidden="true">
+        <span class="dot dot-1"></span>
+        <span class="dot dot-2"></span>
+        <span class="dot dot-3"></span>
+        <span class="dot dot-4"></span>
+        <span class="dot dot-5"></span>
+      </span>
+      <span class="brand-name">paintbox</span>
+    </a>
+
+    <nav class="view-tabs" aria-label="View mode">
+      <button type="button" id="tab-palette" class="tab-btn active">Palette</button>
+      <button type="button" id="tab-preview" class="tab-btn">Preview</button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" id="dark-preview-btn" class="action-btn is-hidden">Dark preview</button>
+      <button type="button" id="undo-btn" class="action-btn" disabled aria-label="Undo">↶</button>
+      <button type="button" id="redo-btn" class="action-btn" disabled aria-label="Redo">↷</button>
+
+      <div class="copy-wrapper">
+        <button type="button" id="copy-palette-btn" class="action-btn">
+          <span aria-hidden="true">⧉</span>
+          <span class="copy-label">Copy palette</span>
+        </button>
+
+        <div id="copy-palette-menu" class="copy-menu is-hidden">
+          <p class="menu-title">Copy all five colours as</p>
+          <button type="button" class="menu-item" data-copy-type="css">
+            <strong>CSS variables</strong>
+            <small id="preview-css-var">--color-1: #EEE8DF;</small>
+          </button>
+          <button type="button" class="menu-item" data-copy-type="hex">
+            <strong>Hex codes</strong>
+            <small id="preview-hex-list">#EEE8DF, #D8A38C, #B6363F…</small>
+          </button>
+          <button type="button" class="menu-item" data-copy-type="link">
+            <strong>A link to this palette</strong>
+            <small>Opens these exact colours</small>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="swatches-section" aria-label="Your colors">
+      <div id="swatches-grid" class="swatches-grid"></div>
+    </section>
+
+    <section id="panel-preview" class="preview-section is-hidden" aria-label="Sample website preview">
+      <div id="fellside-page" class="fellside-page">
+        <header class="fellside-header">
+          <div class="fellside-brand">
+            <img src="./assets/images/logo-fellside.svg" alt="Fellside logo" class="fellside-logo" />
+            <span>Fellside</span>
+          </div>
+          <nav class="fellside-nav" aria-label="Fellside navigation">
+            <a href="#routes">Routes</a>
+            <a href="#maps">Maps</a>
+            <a href="#journal">Journal</a>
+          </nav>
+          <button type="button" class="fellside-btn">Get the app</button>
+        </header>
+
+        <section class="fellside-hero">
+          <div class="hero-text">
+            <h1>Find a walk worth the whole weekend</h1>
+            <p>Fellside plans routes that fit your legs, the weather and the time you've got, with a café or a pub along the way.</p>
+            <div class="hero-buttons">
+              <button type="button" class="fellside-btn">Plan a walk</button>
+              <button type="button" class="fellside-btn-outline">See the routes</button>
+            </div>
+          </div>
+          <div class="hero-image">
+            <img src="./assets/images/illustration-hero.svg" alt="Mountain walking landscape" />
+          </div>
+        </section>
+
+        <section class="fellside-walks">
+          <div class="walks-top">
+            <h2>Walks near you this weekend</h2>
+            <span>See all 240 walks</span>
+          </div>
+
+          <div class="walks-grid">
+            <article class="walk-card">
+              <img src="./assets/images/illustration-brackenfold-edge.svg" alt="Brackenfold Edge hills" />
+              <div class="walk-info">
+                <h3>Brackenfold Edge</h3>
+                <p>11.2 km · 4 hours · circular</p>
+                <span class="walk-tag">Hilly</span>
+              </div>
+            </article>
+
+            <article class="walk-card">
+              <img src="./assets/images/illustration-mirefoot-water.svg" alt="Mirefoot Water lake" />
+              <div class="walk-info">
+                <h3>Mirefoot Water</h3>
+                <p>6.5 km · 2 hours · circular</p>
+                <span class="walk-tag">Easy</span>
+              </div>
+            </article>
+
+            <article class="walk-card">
+              <img src="./assets/images/illustration-hazel-clough.svg" alt="Hazel Clough valley" />
+              <div class="walk-info">
+                <h3>Hazel Clough</h3>
+                <p>8.4 km · 3 hours · there and back</p>
+                <span class="walk-tag">Shady in summer</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <footer id="fellside-footer" class="fellside-footer">
+          <div class="footer-cta">
+            <h2>Your next walk starts at the front door</h2>
+            <button type="button" class="fellside-btn">Plan a walk</button>
+          </div>
+
+          <div class="footer-links">
+            <div>
+              <strong>Fellside</strong>
+              <p>Walks planned around your legs, the weather and the pub.</p>
+            </div>
+            <div>
+              <strong>Walks</strong>
+              <p>Near you · Circular · Family days out</p>
+            </div>
+            <div>
+              <strong>Company</strong>
+              <p>About us · Journal · Careers</p>
+            </div>
+            <div>
+              <strong>Help</strong>
+              <p>Walking safely · Contact · Get the app</p>
+            </div>
+          </div>
+
+          <p class="footer-copy">© 2026 Fellside · Privacy · Terms</p>
+        </footer>
+      </div>
+    </section>
+
+    <section class="controls-bar" aria-label="Palette controls">
+      <div class="modes-area">
+        <button type="button" id="mobile-mode-btn" class="mobile-mode-btn">
+          <small id="mobile-mode-hint">Palette type</small>
+          <strong id="mobile-mode-name">Analogous</strong>
+        </button>
+
+        <div id="modes-list" class="modes-list"></div>
+      </div>
+
+      <p id="mode-caption" class="mode-caption">Calm colours that sit side by side</p>
+
+      <button type="button" id="generate-btn" class="generate-btn">
+        <span>Generate</span>
+        <span class="key-badge">Space</span>
+      </button>
+    </section>
+  </main>
+
+  <p id="toast" class="toast is-hidden" role="status" aria-live="polite"></p>
+  <p id="sr-announcer" class="sr-only" aria-live="polite"></p>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
